@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Gallery Pro</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<!-- Navbar -->
+
+<nav>
+
+<h2>📸 Gallery Pro</h2>
+
+
+<div>
+
+<a href="#">
+Home
+</a>
+
+
+<a href="#gallery">
+Gallery
+</a>
+
+
+<a href="favorites.html">
+❤️ Favorites
+</a>
+
+
+<a href="#footer">
+Contact
+</a>
+
+
+</div>
+
+
+</nav>
+
+
+
+
+
+<h1>
+✨ My Creative Gallery ✨
+</h1>
+
+
+
+
+
+
+<!-- Upload Section -->
+
+
+<div class="upload-box">
+
+
+<h2>
+Upload Your Image
+</h2>
+
+
+
+<input 
+type="text"
+id="imageTitle"
+placeholder="Enter Image Title">
+
+
+
+<br><br>
+
+
+
+<textarea
+id="imageCaption"
+placeholder="Enter Image Caption"></textarea>
+
+
+
+<br><br>
+
+
+
+
+<input 
+type="file"
+id="imageUpload"
+accept="image/*">
+
+
+
+<br><br>
+
+
+
+<button onclick="uploadImage()">
+
+Upload Image
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- Search + Dark Mode -->
+
+
+<div class="top-section">
+
+
+
+<input 
+type="text"
+id="searchInput"
+placeholder="Search images..."
+onkeyup="searchImages()">
+
+
+
+
+
+<button onclick="toggleDarkMode()">
+
+🌙 Dark Mode
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- Filters -->
+
+
+<div class="filter-buttons">
+
+
+<button onclick="filterImages('all')">
+
+All
+
+</button>
+
+
+
+<button onclick="filterImages('nature')">
+
+Nature
+
+</button>
+
+
+
+
+<button onclick="filterImages('animals')">
+
+Animals
+
+</button>
+
+
+
+
+<button onclick="filterImages('cities')">
+
+Cities
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- Gallery -->
+
+
+<div class="gallery" id="gallery">
+
+
+
+
+
+
+
+<!-- Image 1 -->
+
+
+<div class="card nature"
+data-image="images/image1.jpg">
+
+
+<img 
+src="images/image1.jpg"
+class="gallery-img"
+onclick="openLightbox(0)">
+
+
+
+<h3 class="title">
+
+Beautiful Nature
+
+</h3>
+
+
+
+<p class="caption">
+
+Peaceful green landscape
+
+</p>
+
+
+
+
+
+<button onclick="favoriteImage(this)">
+
+❤️ <span>0</span>
+
+</button>
+
+
+
+
+<a href="images/image1.jpg" download>
+
+<button>
+
+📥 Download
+
+</button>
+
+</a>
+
+
+
+
+
+<button onclick="editCard(this)">
+
+✏️ Edit
+
+</button>
+
+
+
+
+
+<button onclick="deleteCard(this)">
+
+🗑 Delete
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- Image 2 -->
+
+
+<div class="card animals"
+data-image="images/image2.jpg">
+
+
+<img 
+src="images/image2.jpg"
+class="gallery-img"
+onclick="openLightbox(1)">
+
+
+
+<h3 class="title">
+
+Wild Animals
+
+</h3>
+
+
+
+<p class="caption">
+
+Beautiful wildlife view
+
+</p>
+
+
+
+
+
+<button onclick="favoriteImage(this)">
+
+❤️ <span>0</span>
+
+</button>
+
+
+
+
+<a href="images/image2.jpg" download>
+
+<button>
+
+📥 Download
+
+</button>
+
+</a>
+
+
+
+
+
+<button onclick="editCard(this)">
+
+✏️ Edit
+
+</button>
+
+
+
+
+<button onclick="deleteCard(this)">
+
+🗑 Delete
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- Image 3 -->
+
+
+<div class="card cities"
+data-image="images/image3.jpg">
+
+
+<img 
+src="images/image3.jpg"
+class="gallery-img"
+onclick="openLightbox(2)">
+
+
+
+<h3 class="title">
+
+City Life
+
+</h3>
+
+
+
+<p class="caption">
+
+Modern city view
+
+</p>
+
+
+
+
+
+<button onclick="favoriteImage(this)">
+
+❤️ <span>0</span>
+
+</button>
+
+
+
+
+<a href="images/image3.jpg" download>
+
+<button>
+
+📥 Download
+
+</button>
+
+</a>
+
+
+
+
+<button onclick="editCard(this)">
+
+✏️ Edit
+
+</button>
+
+
+
+
+<button onclick="deleteCard(this)">
+
+🗑 Delete
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- Image 4 -->
+
+
+<div class="card nature"
+data-image="images/image4.jpg">
+
+
+<img 
+src="images/image4.jpg"
+class="gallery-img"
+onclick="openLightbox(3)">
+
+
+
+<h3 class="title">
+
+Mountain View
+
+</h3>
+
+
+
+<p class="caption">
+
+Beautiful natural place
+
+</p>
+
+
+
+
+
+<button onclick="favoriteImage(this)">
+
+❤️ <span>0</span>
+
+</button>
+
+
+
+
+<a href="images/image4.jpg" download>
+
+<button>
+
+📥 Download
+
+</button>
+
+</a>
+
+
+
+
+<button onclick="editCard(this)">
+
+✏️ Edit
+
+</button>
+
+
+
+
+<button onclick="deleteCard(this)">
+
+🗑 Delete
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- Lightbox -->
+
+
+<div id="lightbox" class="lightbox">
+
+
+<span onclick="closeLightbox()">
+
+×
+
+</span>
+
+
+
+
+<img id="lightbox-img">
+
+
+
+
+
+
+<div>
+
+
+<button onclick="previousImage()">
+
+❮ Previous
+
+</button>
+
+
+
+<button onclick="nextImage()">
+
+Next ❯
+
+</button>
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<footer id="footer">
+
+
+<p>
+
+© 2026 Gallery Pro | CodeAlpha Internship Project
+
+</p>
+
+
+</footer>
+
+
+
+
+
+
+
+<script src="script.js"></script>
+
+
+</body>
+
+</html>
